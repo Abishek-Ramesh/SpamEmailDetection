@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Spam Detector</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #e1bee7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #4a148c;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #b39ddb;
+            outline: none;
+            resize: vertical;
+            transition: border 0.3s ease-in-out, background 0.3s ease-in-out;
+        }
+
+        textarea:hover,
+        textarea:focus {
+            border-color: #7e57c2;
+        }
+
+        input[type="submit"] {
+            background-color: #7e57c2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin-top: 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #5e35b1;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4a148c;
+            text-align: center;
+        }
+
+        /* Conditionally change background based on spam threshold */
+        {% if spam_prob and spam_prob < 0.5 %}
+        textarea {
+            background: #e8f5e9; /* greenish for non-spam */
+        }
+        {% elif spam_prob and spam_prob >= 0.5 %}
+        textarea {
+            background: #ffebee; /* reddish for spam */
+        }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <h2>Email Spam Detector console!</h2>
+    <form action="/" method="POST">
+        <textarea name="email_text" rows="10" cols="60" placeholder="Enter your email content here...">{{ request.form.email_text }}</textarea><br>
+        <input type="submit" value="Check Spam">
+    </form>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+</body>
+</html>
